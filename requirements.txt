@@ -1,16 +1,19 @@
-torch>=2.0.0
-torchvision>=0.15.0
-numpy>=1.24.0
-opencv-python>=4.7.0
-Pillow>=9.5.0
-scikit-learn>=1.2.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-mlflow>=2.3.0
-hydra-core>=1.3.0
-omegaconf>=2.3.0
-tqdm>=4.65.0
-pyyaml>=6.0
-einops>=0.6.0
-timm>=0.9.0
-albumentations>=1.3.0
+# Core runtime
+torch>=2.1
+numpy>=1.24
+onnx>=1.15
+onnxruntime>=1.17
+
+# Optional. When present, the float16 precision pass uses this for broader
+# operator coverage. The repo ships a built in fallback converter so it is
+# not required for the tests to pass.
+# onnxconverter-common>=1.14
+
+# Optional. The TensorRT execution provider and engine build need these. They
+# are not installed in the test environment, and the ONNX Runtime CPU path is
+# the tested fallback.
+# tensorrt
+# onnxruntime-gpu
+
+# Testing
+pytest>=7.0
