@@ -5,3 +5,9 @@ outputs/
 mlruns/
 *.pt
 *.db
+
+# benchmark artifacts: weights and engine caches regenerate, measured results do not
+bench/artifacts/*.pt
+bench/artifacts/*.onnx
+bench/artifacts/*.onnx.data
+bench/artifacts/trt_cache/

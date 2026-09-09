@@ -6,6 +6,25 @@ backend is optional. When the TensorRT execution provider is missing the code
 falls back to the ONNX Runtime CPU provider, which is the path the tests
 exercise so everything runs offline on any machine.
 
+## Measured results
+
+`bench/` contains a real benchmark on real hardware: a ResNet50 fine tuned on the NLM
+Montgomery chest X-ray set, run at five configurations on an RTX 5070 Ti.
+
+| configuration | b8 latency | b8 throughput | speedup vs CPU | accuracy | TB recall | agreement w/ FP32 |
+|---|---|---|---|---|---|---|
+| CPU FP32 | 39.16 ms | 204 img/s | 1.00x | 0.8571 | 0.7222 | 1.0000 |
+| CUDA FP32 | 4.42 ms | 1812 img/s | 8.87x | 0.8333 | 0.7222 | 0.9762 |
+| TensorRT FP32 | 2.69 ms | 2969 img/s | 14.53x | 0.8333 | 0.7222 | 0.9762 |
+| **TensorRT FP16** | **1.13 ms** | **7091 img/s** | **34.71x** | 0.8333 | 0.7222 | 0.9762 |
+| TensorRT INT8 | 1.21 ms | 6601 img/s | 32.31x | 0.8333 | **0.6667** | 0.9286 |
+
+FP16 gives 34.7x over CPU for no changed predictions. INT8 is slower than FP16 below batch 32
+and costs minority class recall, which the identical aggregate accuracy column hides entirely.
+
+**Full writeup, including the four silent failure modes that made the TensorRT provider report
+itself available while running every op on CPU: [bench/README.md](bench/README.md).**
+
 ## Why this exists
 
 When you ship a model the training framework graph is rarely the fastest way to
