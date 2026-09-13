@@ -11,3 +11,8 @@ bench/artifacts/*.pt
 bench/artifacts/*.onnx
 bench/artifacts/*.onnx.data
 bench/artifacts/trt_cache/
+
+# C++ pipeline: build tree, engines and the regenerable Python reference tensors
+build/
+cpp/reference/
+*.plan

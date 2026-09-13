@@ -1,0 +1,26 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+32.7,26821712,504,53217.7,51762.0,50978,62945,2316.1,"prep::<unnamed>::horizontal_kernel(const unsigned char *, unsigned char *, const int *, const int *, int, int, int, int, int)"
+12.4,10147012,792,12811.9,15232.0,7904,21441,3615.8,sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt
+8.8,7190410,432,16644.5,16705.0,5728,29249,4008.7,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_aACCESS_execute_kernel_trt
+6.4,5229015,360,14525.0,16848.5,3840,24033,5105.6,sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt
+4.5,3695543,360,10265.4,11264.0,3936,13313,2731.4,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r1s1_execute_kernel_trt
+4.3,3529555,216,16340.5,17728.0,6080,24993,4703.9,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16_simple_t1r1s1_execute_kernel_trt
+4.0,3308991,288,11489.6,9888.0,9152,16992,2699.2,sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt
+3.8,3150208,288,10938.2,8769.0,6592,18817,3837.8,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r1s1_execute_kernel_trt
+3.6,2957174,216,13690.6,15489.0,9121,17537,3110.1,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_t1r1s1_execute_kernel_trt
+3.2,2632403,216,12187.1,13392.5,4832,14785,3166.2,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1_execute_kernel_trt
+2.9,2389577,72,33188.6,32737.0,12608,286505,31192.5,sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8_execute_kernel_trt
+2.7,2208539,144,15337.1,14608.0,5793,24865,3758.5,sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+2.6,2160387,504,4286.5,4192.0,3680,6432,497.7,"prep::<unnamed>::vertical_normalize_kernel(const unsigned char *, float *, const int *, const int *, int, int, int, float, float, float, float, float, float)"
+1.8,1500267,144,10418.5,9984.0,9600,15233,1111.5,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r1s1_execute_kernel_trt
+1.7,1354824,72,18817.0,17888.5,17184,29632,2452.8,sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_execute_kernel_trt
+1.3,1046689,72,14537.3,16160.5,5408,17153,4058.6,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize256x128x32_stage3_warpsize4x2x1_tensor16x8x16_execute_kernel_trt
+1.0,792697,72,11009.7,12064.0,4544,13376,2835.9,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x32_stage4_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+0.6,496370,72,6894.0,7648.0,2592,8320,1930.8,sm50_xmma_pooling_coalescedC_NHWC_kMAX_3_False_execute_kernel_trt
+0.5,450257,72,6253.6,6816.5,3008,7360,1422.6,sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize96x64x32_stage3_warpsize2x2x1_tensor16x8x16_execute_kernel_trt
+0.5,418736,72,5815.8,5760.0,5600,6304,142.2,sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_aligna4_alignc4_execute_kernel_trt
+0.3,239592,60,3993.2,3969.0,3808,4192,70.9,__myl_CastReplConc_0x333c7e09c06a8543df6323147359c52e_com
+0.2,159045,72,2209.0,2208.0,2112,2369,62.2,sm50_xmma_pooling_fw_4d_FP16FP32NHWC_Average_FastDiv_CAlign8_execute_kernel_trt
+0.0,40226,60,670.4,640.0,608,896,52.5,__myl_Cast_0xb8b59f4bca562493eb1242be642f83a5_com
+0.0,22273,12,1856.1,1840.0,1824,1952,43.1,__myl_CastReplConc_0x333c7e09c06a8543df6323147359c52e
+0.0,7936,12,661.3,640.0,608,768,51.7,__myl_Cast_0xb8b59f4bca562493eb1242be642f83a5

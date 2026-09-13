@@ -1,0 +1,9 @@
+{
+  "preprocess": "cpu", "batch": 8, "images": 42, "repeats": 20,
+  "stages_ms": {"upload": {"p50_ms": 0.2202, "p95_ms": 0.2827, "mean_ms": 0.2311, "n": 100}, "preprocess": {"p50_ms": 61.8972, "p95_ms": 83.0670, "mean_ms": 65.4018, "n": 100}, "infer": {"p50_ms": 3.5786, "p95_ms": 4.3764, "mean_ms": 3.7322, "n": 100}, "download": {"p50_ms": 0.0626, "p95_ms": 0.1048, "mean_ms": 0.0681, "n": 100}},
+  "end_to_end_ms": {"p50_ms": 71.5488, "p95_ms": 112.0420, "mean_ms": 76.6687, "n": 100},
+  "throughput_images_per_s": 111.812,
+  "decode_ms_per_image_p50": 96.1035,
+  "accuracy": 0.857143, "recall_normal": 0.958333, "recall_tuberculosis": 0.722222,
+  "reference_prediction_agreement": 1, "reference_max_abs_logit_diff": 6.54459e-05
+}

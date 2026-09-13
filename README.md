@@ -25,6 +25,27 @@ and costs minority class recall, which the identical aggregate accuracy column h
 **Full writeup, including the four silent failure modes that made the TensorRT provider report
 itself available while running every op on CPU: [bench/README.md](bench/README.md).**
 
+## C++ pipeline, CUDA kernels and Nsight profile
+
+`cpp/` runs the same model and test images end to end in C++: TensorRT engines built with the
+TensorRT C++ API, a custom CUDA preprocessing path, and NVTX ranges traced with Nsight Systems.
+
+| TensorRT FP16, batch 32 | resize and normalise | end to end per image | throughput |
+|---|---|---|---|
+| CPU, 1 thread | 7.418 ms | 7.756 ms | 129 img/s |
+| CPU, 8 threads | 1.342 ms | 1.474 ms | 678 img/s |
+| **CUDA kernels** | **0.107 ms** | **0.579 ms** | **1726 img/s** |
+
+* The CUDA kernels reproduce Pillow's antialiased resize exactly: 0 of 2,107,392 pixels differ
+  from the torchvision preprocessing the model was trained on.
+* Inference was never the bottleneck. At 0.1 ms per image it was 75 times cheaper than resizing on
+  one core. With the kernels in place the next bottleneck is copying a 20 MB radiograph over
+  PCIe, 69% of the GPU pipeline, and the Nsight trace shows exactly that.
+* The C++ FP32 engine with TF32 disabled agrees with PyTorch CPU FP32 on all 42 predictions,
+  confirming the TF32 explanation in `bench/README.md`.
+
+**Details, build steps and the profile: [cpp/README.md](cpp/README.md).**
+
 ## Why this exists
 
 When you ship a model the training framework graph is rarely the fastest way to
@@ -66,6 +87,8 @@ optional.
 ## Layout
 
 ```
+bench/          measured precision benchmark on chest X-rays (Python, ONNX Runtime TensorRT provider)
+cpp/            C++ TensorRT pipeline, CUDA preprocessing kernels, tests, Nsight traces
 src/
   models.py     tiny torch models used as optimization targets
   export.py     torch to ONNX export
@@ -125,9 +148,7 @@ and that the optimized model matches the torch model within tolerance.
 
 ## The TensorRT path
 
-TensorRT and the GPU build of ONNX Runtime are listed as optional in
-`requirements.txt` and are not installed here. `src/backend.py` detects the
-TensorRT execution provider at runtime. On a machine that has it, set
-`prefer_tensorrt=True` and the session uses it with no code change. The float16
-artifact this pipeline produces is exactly the input a TensorRT backend wants,
-so the optimization work done on CPU carries straight over.
+`src/backend.py` detects the TensorRT execution provider at runtime, so the library code above
+runs anywhere and uses TensorRT when it is present. The measured runs use a real TensorRT install:
+ONNX Runtime's TensorRT provider in `bench/`, and the TensorRT C++ API directly in `cpp/`. The
+tests in `tests/` exercise the CPU fallback so they run offline on any machine.
